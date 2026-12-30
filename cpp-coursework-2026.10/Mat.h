@@ -23,5 +23,3 @@ public:
 	void setCol(const double* pData, int c);
 	void setRow(const double* pData, int r);
 };
-
-//test

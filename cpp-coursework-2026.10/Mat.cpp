@@ -167,3 +167,5 @@ void Mat::setRow(const double* pData, int r) {
 		p_Data[r + i * R] = pData[i];
 	}
 }
+
+//test
