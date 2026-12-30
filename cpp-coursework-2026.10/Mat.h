@@ -22,4 +22,8 @@ public:
 	Mat getRow(int r) const;
 	void setCol(const double* pData, int c);
 	void setRow(const double* pData, int r);
+	Mat getSubMat(int r1, int c1, int r2, int c2) const;
+	int cols() const;
+	int rows() const;
+	void copyTo(Mat& m) const;
 };

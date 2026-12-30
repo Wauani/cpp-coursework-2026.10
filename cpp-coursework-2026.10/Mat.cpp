@@ -1,9 +1,6 @@
 ﻿#include "Mat.h"
 
-
-
-Mat::Mat()
-{
+Mat::Mat() {
 	p_Data = nullptr;
 	R = C = 0;
 }
@@ -15,21 +12,19 @@ Mat::Mat(const double* pData, int row, int col) {
 		return;
 
 	p_Data = new double[row * col];
-	for (int i = 0;i < row * col;i++)
-	{
+	for (int i = 0; i < row * col; i++) {
 		p_Data[i] = pData[i];
 	}
 	R = row;
 	C = col;
 }
 
-Mat::Mat(const Mat& m)
-{
+Mat::Mat(const Mat& m) {
 	R = m.R;
 	C = m.C;
 	p_Data = new double[R * C];
 
-	for (int i = 0;i < R * C;i++) {
+	for (int i = 0; i < R * C; i++) {
 		p_Data[i] = p_Data[i];
 	}
 }
@@ -39,9 +34,8 @@ Mat::Mat(int row, int col) {
 	create(row, col);
 }
 
-Mat::~Mat()
-{
-	delete[]p_Data;
+Mat::~Mat() {
+	delete[] p_Data;
 	p_Data = nullptr;
 	R = C = 0;
 }
@@ -59,8 +53,7 @@ void Mat::load(const Mat& m) {
 	if (this == &m)
 		return;
 	create(m.R, m.C);
-	for (int i = 0;i < R * C;i++)
-	{
+	for (int i = 0; i < R * C; i++) {
 		p_Data[i] = m.p_Data[i];
 	}
 }
@@ -69,11 +62,9 @@ void Mat::load(const double* pData, int row, int col) {
 	if (pData == nullptr || row <= 0 || col <= 0)
 		return;
 
-
 	create(row, col);
 
-	for (int i = 0;i < row * col;i++)
-	{
+	for (int i = 0; i < row * col; i++) {
 		p_Data[i] = pData[i];
 	}
 	R = row, C = col;
@@ -85,16 +76,13 @@ void Mat::destroy() {
 	R = C = 0;
 }
 
-bool Mat::isAllocated() const {
-	return p_Data != nullptr;
-}
+bool Mat::isAllocated() const { return p_Data != nullptr; }
 
 double* Mat::convertTo() const {
 	if (p_Data == nullptr)
 		return nullptr;
 	double* p = new double[R * C];
-	for (int i = 0;i < R * C;i++)
-	{
+	for (int i = 0; i < R * C; i++) {
 		p[i] = p_Data[i];
 	}
 	return p;
@@ -107,18 +95,15 @@ Mat::Mat(const Mat& m, int r1, int c1, int r2, int c2) {
 	C = c2 - c1 + 1;
 
 	p_Data = new double[R * C];
-	for (int i = 0;i < R;i++)
-	{
-		for (int j = 0;j < C;j++)
-		{
+	for (int i = 0; i < R; i++) {
+		for (int j = 0; j < C; j++) {
 			p_Data[i * C + j] = m.p_Data[(r1 + 1) * m.C + (c1 + j)];
 		}
 	}
-
 }
 
 /*
-	0	1	2	3	4	5			C
+				0	1	2	3	4	5 C
 0
 1
 2
@@ -142,8 +127,7 @@ Mat Mat::getCol(int c) const {
 }
 
 Mat Mat::getRow(int r) const {
-	if (p_Data == nullptr || r < 0 || r >= R)
-	{
+	if (p_Data == nullptr || r < 0 || r >= R) {
 		return Mat();
 	}
 
@@ -153,8 +137,7 @@ Mat Mat::getRow(int r) const {
 void Mat::setCol(const double* pData, int c) {
 	if (pData == nullptr || c < 0 || c >= C)
 		return;
-	for (int i = 0;i < R;i++)
-	{
+	for (int i = 0; i < R; i++) {
 		p_Data[c + i * C] = pData[i];
 	}
 }
@@ -162,10 +145,25 @@ void Mat::setCol(const double* pData, int c) {
 void Mat::setRow(const double* pData, int r) {
 	if (pData == nullptr || r < 0 || r >= R)
 		return;
-	for (int i = 0;i < C;i++)
-	{
+	for (int i = 0; i < C; i++) {
 		p_Data[r + i * R] = pData[i];
 	}
 }
 
-//test
+Mat Mat::getSubMat(int r1, int c1, int r2, int c2) const
+{
+	if (p_Data == nullptr || r1 < 0 || c1 < 0 || r2 >= R || c2 >= C || r1 > r2 || c1 > c2)
+		return Mat();
+	return Mat(*this, r1, c1, r2, c2);
+}
+
+int Mat::cols() const {
+	return C;
+}
+
+int Mat::rows() const {
+	return R;
+}
+
+void Mat::copyTo(Mat& m) const {
+}
