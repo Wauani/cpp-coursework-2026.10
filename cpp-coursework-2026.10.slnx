@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="cpp-coursework-2026.10/cpp-coursework-2026.10.vcxproj" />
+  <Project Path="cpp-coursework-2026.10/cpp-coursework-2026.10.vcxproj" Id="b4f574bc-3f54-4fdd-9dae-22fdc08e1125" />
 </Solution>
