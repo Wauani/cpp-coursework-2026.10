@@ -1,0 +1,26 @@
+#pragma once
+class Mat
+{
+public:
+	double* p_Data;
+	int R, C;
+
+	Mat();
+	Mat(const double* pData, int row, int col);
+	Mat(const Mat& m);
+	Mat(int row, int col);
+	~Mat();
+	void create(int row, int col);
+	void load(const Mat& m);
+	void load(const double* pData, int row, int col);
+	void destroy();
+	bool isAllocated() const;
+	double* convertTo() const;
+	Mat(const Mat& m, int r1, int c1, int r2, int c2);
+	Mat clone() const;
+	Mat getCol(int c) const;
+	Mat getRow(int r) const;
+	void setCol(const double* pData, int c);
+	void setRow(const double* pData, int r);
+};
+
