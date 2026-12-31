@@ -26,4 +26,10 @@ public:
 	int cols() const;
 	int rows() const;
 	void copyTo(Mat& m) const;
+	void copyTo(Mat& m, int r1, int c1, int r2, int c2) const;
+	Mat diag() const;
+	Mat eye(int n);
+	Mat ones(int row, int col);
+	double sum() const;
+	double sum(int r1, int c1, int r2, int c2) const;
 };

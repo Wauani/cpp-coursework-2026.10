@@ -20,12 +20,13 @@ Mat::Mat(const double* pData, int row, int col) {
 }
 
 Mat::Mat(const Mat& m) {
+
 	R = m.R;
 	C = m.C;
 	p_Data = new double[R * C];
 
 	for (int i = 0; i < R * C; i++) {
-		p_Data[i] = p_Data[i];
+		p_Data[i] = m.p_Data[i];
 	}
 }
 
@@ -166,5 +167,67 @@ int Mat::rows() const {
 }
 
 void Mat::copyTo(Mat& m) const {
+	if (this == &m)
+	{
+		return;
+	}
+	m.load(*this);
+}
 
+void Mat::copyTo(Mat& m, int r1, int c1, int r2, int c2) const {
+	if (!isAllocated() || R <= 0 || C <= 0 || r1 < 0 || c1 < 0 || r2<r1 || c2<c1 || r2>R || c2>C)
+	{
+		m.destroy();
+		return;
+	}
+	Mat sub = getSubMat(r1, c1, r2, c2);
+	m.load(sub);
+}
+
+Mat Mat::diag() const {
+	if (p_Data == nullptr)
+		return Mat();
+	int len = (R < C) ? R : C;
+	Mat temp(1, len);
+	for (int i = 0;i < len;i++)
+	{
+		temp.p_Data[i] = this->p_Data[i * C + i];
+	}
+	return temp;
+}
+
+Mat Mat::eye(int n)
+{
+	if (n <= 0)
+		return Mat();
+	Mat temp(n, n);
+	for (int i = 0;i < n;i++)
+	{
+		for (int j = 0;j < n;j++)
+		{
+			temp.p_Data[i * n + j] = (i == j) ? 1.0 : 0.0;
+		}
+	}
+	return temp;
+}
+
+Mat Mat::ones(int row, int col) {
+	Mat temp(row, col);
+	for (int i = 0;i < row * col;i++)
+	{
+		temp.p_Data[i] = 1;
+	}
+	return temp;
+}
+
+double Mat::sum() const {
+	double sum = 0.0;
+	for (int i = 0;i < R * C;i++)
+		sum = +p_Data[i];
+	return sum;
+}
+
+double Mat::sum(int r1, int c1, int r2, int c2) const {
+	Mat temp(*this, r1, c1, r2, c2);
+	return temp.sum();
 }
