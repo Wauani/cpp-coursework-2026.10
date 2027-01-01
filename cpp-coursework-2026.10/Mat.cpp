@@ -50,10 +50,12 @@ Mat::~Mat()
 
 void Mat::create(int row, int col)
 {
+    if (row < 0 || col < 0)
+        return;
     delete[] p_Data;
     p_Data = nullptr;
 
-    p_Data = new double[row * col];
+    p_Data = new double[row * col]{};
     R = row;
     C = col;
 }
@@ -107,19 +109,20 @@ double* Mat::convertTo() const
     return p;
 }
 
-Mat::Mat(const Mat& m, int r1, int c1, int r2, int c2)
+Mat::Mat(const Mat& m, int r1, int c1, int r2, int c2) : Mat()
 {
-    p_Data = nullptr;
-    R = C = 0;
-    R = r2 - r1 + 1;
-    C = c2 - c1 + 1;
+    if (!m.isAllocated() || r1 < 0 || c1 < 0 || r2 >= m.R || c2 >= m.C || r1 > r2 || c1 > c2)
+    {
+        return;
+    }
 
-    p_Data = new double[R * C];
+    create(r2 - r1 + 1, c2 - c1 + 1);
+
     for (int i = 0; i < R; i++)
     {
         for (int j = 0; j < C; j++)
         {
-            p_Data[i * C + j] = m.p_Data[(r1 + 1) * m.C + (c1 + j)];
+            p_Data[i * C + j] = m.p_Data[(r1 + i) * m.C + (c1 + j)];
         }
     }
 }
@@ -162,21 +165,23 @@ Mat Mat::getRow(int r) const
 
 void Mat::setCol(const double* pData, int c)
 {
-    if (pData == nullptr || c < 0 || c >= C)
+    if (pData == nullptr || p_Data == nullptr || c < 0 || c >= C)
         return;
-    for (int i = 0; i < R; i++)
+
+    for (int r = 0; r < R; r++)
     {
-        p_Data[c + i * C] = pData[i];
+        p_Data[r * C + c] = pData[r];
     }
 }
 
 void Mat::setRow(const double* pData, int r)
 {
-    if (pData == nullptr || r < 0 || r >= R)
+    if (pData == nullptr || p_Data == nullptr || r < 0 || r >= R)
         return;
-    for (int i = 0; i < C; i++)
+
+    for (int c = 0; c < C; c++)
     {
-        p_Data[r + i * R] = pData[i];
+        p_Data[r * C + c] = pData[c];
     }
 }
 
@@ -257,10 +262,14 @@ Mat Mat::ones(int row, int col)
 
 double Mat::sum() const
 {
-    double sum = 0.0;
+    double total = 0.0;
+
     for (int i = 0; i < R * C; i++)
-        sum = +p_Data[i];
-    return sum;
+    {
+        total += p_Data[i];
+    }
+
+    return total;
 }
 
 double Mat::sum(int r1, int c1, int r2, int c2) const

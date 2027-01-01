@@ -45,5 +45,5 @@ class Mat
     bool same(const Mat& m) const;
     Mat matchInRow(const Mat& m) const;
     Mat matchInCol(const Mat& m) const;
-    Mat& operator=(const Mat& m)
+    Mat& operator=(const Mat& m);
 };
