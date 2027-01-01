@@ -36,4 +36,14 @@ class Mat
     double* sumInRow() const;
     double* sumInCol() const;
     double get(int r, int c) const;
+    void set(double data, int r, int c);
+    Mat transpose() const;
+    Mat plus(const Mat& m) const;
+    Mat minus(const Mat& m) const;
+    Mat mult(const Mat& m) const;
+    Mat div(const Mat& m) const;
+    bool same(const Mat& m) const;
+    Mat matchInRow(const Mat& m) const;
+    Mat matchInCol(const Mat& m) const;
+    Mat& operator=(const Mat& m)
 };

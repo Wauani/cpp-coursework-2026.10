@@ -307,3 +307,165 @@ double Mat::get(int r, int c) const
 
     return p_Data[r * C + c];
 }
+
+void Mat::set(double data, int r, int c)
+{
+    if (r >= R || c >= C || c < 0 || r < 0)
+        return;
+    p_Data[r * C + c] = data;
+}
+
+Mat Mat::transpose() const
+{
+    Mat temp(C, R);
+
+    for (int i = 0; i < R; i++)
+    {
+        for (int j = 0; j < C; j++)
+        {
+            temp.p_Data[j * R + i] = p_Data[i * C + j];
+        }
+    }
+
+    return temp;
+}
+
+Mat Mat::plus(const Mat& m) const
+{
+    if (R != m.R || C != m.C)
+        return Mat();
+
+    Mat out(R, C);
+    for (int i = 0; i < R; i++)
+    {
+        for (int j = 0; j < C; j++)
+        {
+            out.p_Data[i * C + j] = p_Data[i * C + j] + m.p_Data[i * C + j];
+        }
+    }
+    return out;
+}
+
+Mat Mat::minus(const Mat& m) const
+{
+    if (R != m.R || C != m.C)
+        return Mat();
+
+    Mat out(R, C);
+    for (int i = 0; i < R; i++)
+    {
+        for (int j = 0; j < C; j++)
+        {
+            out.p_Data[i * C + j] = p_Data[i * C + j] - m.p_Data[i * C + j];
+        }
+    }
+    return out;
+}
+
+Mat Mat::mult(const Mat& m) const
+{
+    if (R != m.R || C != m.C)
+        return Mat();
+
+    Mat out(R, C);
+    for (int i = 0; i < R; i++)
+    {
+        for (int j = 0; j < C; j++)
+        {
+            out.p_Data[i * C + j] = p_Data[i * C + j] * m.p_Data[i * C + j];
+        }
+    }
+    return out;
+}
+
+Mat Mat::div(const Mat& m) const
+{
+    if (R != m.R || C != m.C)
+        return Mat();
+
+    Mat out(R, C);
+
+    for (int i = 0; i < R; i++)
+    {
+        for (int j = 0; j < C; j++)
+        {
+            if (m.p_Data[i * C + j] == 0)
+            {
+                return Mat();
+            }
+
+            out.p_Data[i * C + j] = p_Data[i * C + j] / m.p_Data[i * C + j];
+        }
+    }
+
+    return out;
+}
+
+bool Mat::same(const Mat& m) const
+{
+    if (R != m.R || C != m.C)
+        return false;
+
+    for (int i = 0; i < R * C; i++)
+    {
+        if (p_Data[i] != m.p_Data[i])
+            return false;
+    }
+
+    return true;
+}
+
+Mat Mat::matchInRow(const Mat& m) const
+{
+    if (C != m.C)
+        return Mat();
+
+    Mat out(R + m.R, C);
+
+    for (int i = 0; i < R * C; i++)
+    {
+        out.p_Data[i] = p_Data[i];
+    }
+
+    for (int i = 0; i < m.R * C; i++)
+    {
+        out.p_Data[R * C + i] = m.p_Data[i];
+    }
+
+    return out;
+}
+
+Mat Mat::matchInCol(const Mat& m) const
+{
+    if (R != m.R)
+        return Mat();
+
+    Mat out(R, C + m.C);
+
+    for (int i = 0; i < C + m.C; i++)
+    {
+        for (int j = 0; j < R; j++)
+        {
+            if (i < C)
+            {
+                out.p_Data[j * out.C + i] = p_Data[j * C + i];
+            }
+            else
+            {
+                out.p_Data[j * out.C + i] = m.p_Data[j * m.C + (i - C)];
+            }
+        }
+    }
+
+    return out;
+}
+
+Mat& Mat::operator=(const Mat& m)
+{
+    if (this != &m)
+    {
+        load(m);
+    }
+
+    return *this;
+}
