@@ -18,7 +18,9 @@
 
 ## 项目结构
 
-仓库包含 C++ 课程实践项目文件、课程任务书及相关代码审查记录。可从仓库中的解决方案文件进入 Visual Studio 项目。
+- [Visual Studio 解决方案](cpp-coursework-2026.10.slnx)
+- 课程任务书（[Word](<docs/计算机程序设计实践（C）任务书.docx>)、[Markdown](<docs/计算机程序设计实践（C）任务书.md>)）
+- [Mat 类审查报告](<docs/Mat类审查报告.md>)
 
 ## 开发环境
 
