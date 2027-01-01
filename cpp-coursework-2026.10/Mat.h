@@ -1,10 +1,11 @@
 ﻿#pragma once
 class Mat
 {
-  public:
+  private:
     double* p_Data;
     int R, C;
 
+  public:
     Mat();
     Mat(const double* pData, int row, int col);
     Mat(const Mat& m);
