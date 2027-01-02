@@ -1,5 +1,7 @@
 ﻿#include "Mat.h"
 
+#include <climits>
+
 Mat::Mat()
 {
     p_Data = nullptr;
@@ -10,34 +12,23 @@ Mat::Mat(const double* pData, int row, int col)
 {
     p_Data = nullptr;
     R = C = 0;
-    if (pData == nullptr || row <= 0 || col <= 0)
-        return;
 
-    p_Data = new double[row * col];
-    for (int i = 0; i < row * col; i++)
-    {
-        p_Data[i] = pData[i];
-    }
-    R = row;
-    C = col;
+    load(pData, row, col);
 }
 
 Mat::Mat(const Mat& m)
 {
+    p_Data = nullptr;
+    R = C = 0;
 
-    R = m.R;
-    C = m.C;
-    p_Data = new double[R * C];
-
-    for (int i = 0; i < R * C; i++)
-    {
-        p_Data[i] = m.p_Data[i];
-    }
+    load(m);
 }
 
 Mat::Mat(int row, int col)
 {
     p_Data = nullptr;
+    R = C = 0;
+
     create(row, col);
 }
 
@@ -64,7 +55,16 @@ void Mat::load(const Mat& m)
 {
     if (this == &m)
         return;
-    create(m.R, m.C);
+
+    if (!m.isAllocated() || m.R == 0 || m.C == 0)
+    {
+        destroy();
+        return;
+    }
+
+    if (!isAllocated() || R != m.R || C != m.C)
+        create(m.R, m.C);
+
     for (int i = 0; i < R * C; i++)
     {
         p_Data[i] = m.p_Data[i];
@@ -109,8 +109,11 @@ double* Mat::convertTo() const
     return p;
 }
 
-Mat::Mat(const Mat& m, int r1, int c1, int r2, int c2) : Mat()
+Mat::Mat(const Mat& m, int r1, int c1, int r2, int c2)
 {
+    p_Data = nullptr;
+    R = C = 0;
+
     if (!m.isAllocated() || r1 < 0 || c1 < 0 || r2 >= m.R || c2 >= m.C || r1 > r2 || c1 > c2)
     {
         return;
@@ -213,12 +216,11 @@ void Mat::copyTo(Mat& m) const
 
 void Mat::copyTo(Mat& m, int r1, int c1, int r2, int c2) const
 {
-    if (!isAllocated() || R <= 0 || C <= 0 || r1 < 0 || c1 < 0 || r2 < r1 || c2 < c1 || r2 > R || c2 > C)
-    {
-        m.destroy();
-        return;
-    }
     Mat sub = getSubMat(r1, c1, r2, c2);
+
+    if (!sub.isAllocated())
+        return;
+
     m.load(sub);
 }
 
@@ -252,6 +254,9 @@ Mat Mat::eye(int n)
 
 Mat Mat::ones(int row, int col)
 {
+    if (row <= 0 || col <= 0 || row > INT_MAX / col)
+        return Mat();
+
     Mat temp(row, col);
     for (int i = 0; i < row * col; i++)
     {
